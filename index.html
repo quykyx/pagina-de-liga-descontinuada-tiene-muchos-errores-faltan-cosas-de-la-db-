@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pajaritos Hax League</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="welcome-layout" id="welcome-screen">
+        <section class="auth-side">
+            <h1 class="title">PAJARITOS<br>HAX LEAGUE</h1>
+            <div class="buttons">
+                <button id="login-btn">Login</button>
+                <button id="register-btn">Register</button>
+                <button id="guestBtn">Entrar como Jugador</button>
+            </div>
+        </section>
+
+        <section class="info-side">
+            <div class="stat-card">
+                <h3>459</h3>
+                <p>Jugadores</p>
+            </div>
+            <div class="stat-card">
+                <h3>1</h3>
+                <p>Clubes</p>
+            </div>
+            <div class="stat-card" style="grid-column: span 2; background: #5865F2; cursor: pointer;" id="supportBtnCard">
+                <h4 style="margin:0; color:white">Únete al Discord</h4>
+            </div>
+        </section>
+    </main>
+
+    <div id="mainMenu" class="menu hidden">
+        <div class="hamburger" id="openSidebar">☰</div>
+
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <button class="sidebar-btn" id="myProfileBtn" 
+                    style="background: linear-gradient(90deg, #00d4ff, #0077ff); color: #ffffff; border-left: 5px solid #ffffff; margin-bottom: 10px; font-weight: 900; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                    👤 MI PERFIL
+                </button>
+
+                <button class="sidebar-btn" id="adminPanelBtn" style="display:none; background: #ff4d4d; color: white; border-left: 5px solid #fff; margin-bottom: 15px; font-weight: bold;">
+                    ⚙️ PANEL ADMIN
+                </button>
+                
+                <button class="sidebar-btn" id="supportBtnSidebar">SOPORTE DISCORD</button>
+                <button class="sidebar-btn close-session">CERRAR SESIÓN</button>
+            </nav>
+        </aside>
+
+        <div class="main-container">
+            <header class="menu-header" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px;">
+                <h1 class="welcome-text">¡ <span id="user-display">INVITADO</span>!</h1>
+                
+                <div class="notification-container" style="position: relative; cursor: pointer; margin-right: 20px;">
+                    <div id="noti-bell" style="font-size: 24px;">🔔</div>
+                    <span id="noti-count" class="hidden" style="position: absolute; top: -5px; right: -5px; background: #ff4d4d; color: white; border-radius: 50%; padding: 2px 6px; font-size: 11px; font-weight: bold; border: 2px solid #1a1a1a;">0</span>
+                    
+                    <div id="noti-dropdown" class="hidden" style="position: absolute; top: 40px; right: 0; width: 280px; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); z-index: 1000;">
+                        <div style="padding: 12px; background: #222; border-bottom: 1px solid #333; font-weight: bold; font-size: 13px; color: #00d4ff;">NOTIFICACIONES</div>
+                        <ul id="noti-list" style="list-style: none; padding: 0; margin: 0; max-height: 250px; overflow-y: auto;">
+                            <li style="padding: 20px; font-size: 12px; color: #666; text-align: center;">No hay novedades</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <section class="news-section">
+                <div class="news-slider">
+                    <div class="news-card" id="news-1">
+                        <span class="news-tag">ÚLTIMO MOMENTO</span>
+                        <h3>¡ANTI GORDAS FC SE CORONA LÍDER!</h3>
+                        <p>El equipo domina la tabla con un invicto histórico esta temporada.</p>
+                    </div>
+                </div>
+                
+                <div class="news-ticker">
+                    <div class="ticker-title">RESULTADOS</div>
+                    <div class="ticker-wrap">
+                        <div class="ticker-move">
+                            <span class="ticker-item">Pajaritos FC 2 - 0 Equipo B</span>
+                            <span class="ticker-item">Troncos 1 - 1 Hax Masters</span>
+                            <span class="ticker-item">Anti Gordas FC 3 - 0 Novatos</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="actions-grid">
+                <button class="menu-btn" id="create-team-btn">CREAR TU CLUB</button>
+                <button class="menu-btn" id="join-team-btn">UNIRSE A CLUB</button>
+                <button class="menu-btn" id="view-team-btn">VER EQUIPO</button>
+            </section>
+
+            <section class="tabla-posiciones">
+                <h2 class="section-subtitle">TABLA DE POSICIONES</h2>
+                <div class="table-wrapper">
+                    <table class="tabla-liga">
+                        <thead>
+                            <tr>
+                                <th>Club</th><th>Pts</th><th>PJ</th><th>PG</th><th>PP</th><th>GF</th><th>GC</th><th>DF</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-body"></tbody>
+                    </table>
+                    <div class="copyright-bubble">© 2026 Luixxin - Todos los derechos reservados</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="team-view" class="hidden team-view">
+        <div class="team-container">
+            <header class="team-header-fancy">
+                <button id="back-to-menu" class="back-btn">← Volver</button>
+                <h1 id="team-name-display" class="team-title-glow">MI EQUIPO</h1>
+            </header>
+            <div class="team-grid">
+                <section class="team-card">
+                    <h2>🛡️ Plantilla</h2>
+                    <ul id="team-members-list" class="styled-list"></ul>
+                </section>
+                <section class="team-card">
+                    <h2>📊 Estado</h2>
+                    <div id="team-ranking" class="ranking-display"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay"></div>
+
+    <div id="login-modal" class="modal" style="display:none;">
+        <span class="modal-close">X</span>
+        <h2>Login</h2>
+        <input type="text" id="login-username" placeholder="Usuario">
+        <input type="password" id="login-password" placeholder="Contraseña">
+        <button id="btn-login">Entrar</button>
+    </div>
+
+    <div id="register-modal" class="modal" style="display:none;">
+        <span class="modal-close">X</span>
+        <h2>Registro</h2>
+        <input type="text" id="reg-username" placeholder="Usuario">
+        <input type="password" id="reg-password" placeholder="Contraseña">
+        <button id="btn-register">Crear Cuenta</button>
+    </div>
+
+    <div id="guest-modal" class="modal" style="display:none;">
+        <span class="modal-close">X</span>
+        <h2>¡BIENVENIDO!</h2>
+        <input type="text" id="guest-name-input" placeholder="Nombre de Haxball..." maxlength="15">
+        <button id="btn-confirm-guest">ACEPTAR</button>
+    </div>
+
+    <div id="create-team-modal" class="modal" style="display:none;">
+        <span class="modal-close">X</span>
+        <h2>Crear Equipo</h2>
+        <input type="text" id="team-name" placeholder="Nombre del equipo">
+        <input type="text" id="team-abbr" placeholder="Abreviación">
+        <input type="text" id="team-president" placeholder="Presidente">
+        <button id="btn-save-team">Guardar Equipo</button>
+        <p id="team-code"></p>
+    </div>
+
+    <div id="join-team-modal" class="modal" style="display:none;">
+        <span class="modal-close">X</span>
+        <h2>Unirse a un Equipo</h2>
+        <input type="text" id="join-team-id" placeholder="Código del equipo">
+        <button id="btn-join-team">Unirse</button>
+    </div>
+
+    <div id="admin-modal" class="modal" style="display:none; width: 90%; max-width: 600px;">
+        <span class="modal-close">X</span>
+        <h2 style="color: #00d4ff; text-align: center;">PANEL DE CONTROL</h2>
+        <div class="admin-grid" style="display: flex; flex-direction: column; gap: 15px;">
+            <section style="background: #222; padding: 12px; border-radius: 8px;">
+                <h4>📢 ACTUALIZAR NOTICIA</h4>
+                <input type="text" id="admin-news-title" placeholder="Título">
+                <textarea id="admin-news-body" style="width:100%; height:50px; background:#111; color:white; border:1px solid #333; margin-top:5px;"></textarea>
+                <button id="btn-publish-news" style="width:100%; background:#00d4ff; color:black; font-weight:bold;">PUBLICAR</button>
+            </section>
+            
+            <section style="background: #222; padding: 15px; border-radius: 8px; border: 1px solid #d4af37;">
+                <h4 style="color: #f5d061;">🏆 OTORGAR SKINS</h4>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="admin-target-user" placeholder="Nombre jugador">
+                    <select id="admin-skin-select" style="background: #111; color: white;">
+                        <option value="gold">Skin Oro</option>
+                        <option value="icon">Skin ÍCONO</option>
+                    </select>
+                </div>
+                <button id="btn-gift-skin" style="width:100%; background:#d4af37; color:black; font-weight:bold; margin-top:10px;">REGALAR</button>
+            </section>
+
+            <section style="background: #222; padding: 12px; border-radius: 8px;">
+                <h4>🔔 NOTI GLOBAL</h4>
+                <input type="text" id="admin-global-msg" placeholder="Mensaje...">
+                <button id="btn-send-global" style="width:100%; background:#5865F2; color:white; font-weight:bold;">ENVIAR</button>
+            </section>
+        </div>
+    </div>
+
+    <div id="player-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:99999; justify-content:center; align-items:center; background:rgba(0,0,0,0.9); backdrop-filter:blur(10px);">
+        
+        <div style="position: relative; display: flex; flex-direction: column; align-items: center;">
+            <span class="modal-close" id="close-player-card" style="position:absolute; top:-60px; right:0; color:white; font-size:50px; cursor:pointer;">&times;</span>
+
+            <div class="player-card card-skin-classic">
+                <div class="player-picture">
+    <img id="p-img" src="" alt="Jugador">
+</div>
+
+                <div class="card-top-info">
+                    <div id="p-ovr">99</div>
+                    <div id="p-pos">DEL</div>
+                </div>
+
+                <div class="card-name-section">
+                    <h2 id="p-name">JUGADOR</h2>
+                </div>
+
+                <div class="card-stats-container">
+                    <div class="stat-column">
+                        <div class="stat-item"><span id="p-pj" class="stat-value">0</span><span class="stat-label">PJ</span></div>
+                        <div class="stat-item"><span id="p-gl" class="stat-value">0</span><span class="stat-label">GL</span></div>
+                        <div class="stat-item"><span id="p-as" class="stat-value">0</span><span class="stat-label">AS</span></div>
+                    </div>
+                    <div style="width:2px; height:60px; background:rgba(255, 255, 255, 0.2); margin:0 10px;"></div>
+                    <div class="stat-column">
+                        <div class="stat-item"><span id="p-vic" class="stat-value">0%</span><span class="stat-label">VIC</span></div>
+                        <div class="stat-item"><span class="stat-value">--</span><span class="stat-label">DEF</span></div>
+                        <div class="stat-item"><span class="stat-value">--</span><span class="stat-label">FIS</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="skin-selector-panel" style="margin-top: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.2); width: 100%;">
+                <p style="color: white; font-size: 10px; margin-bottom: 10px; font-weight: bold; letter-spacing: 2px;">CAMBIAR FONDO</p>
+                <div style="display: flex; justify-content: center; gap: 20px;">
+                    <div onclick="cambiarSkin('classic')" style="width: 35px; height: 35px; background: #0074D9; border: 2px solid white; cursor: pointer; border-radius: 50%;"></div>
+                    <div id="skin-opt-gold" onclick="cambiarSkin('gold')" style="display: none; width: 35px; height: 35px; background: #d4af37; border: 2px solid white; cursor: pointer; border-radius: 50%;"></div>
+                    <div id="skin-opt-icon" onclick="cambiarSkin('icon')" style="display: none; width: 35px; height: 35px; background: #fdfcfb; border: 2px solid #d4af37; cursor: pointer; border-radius: 50%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+    <script>
+        function cargarStandings() {
+            const clubes = ["ANTI GORDAS FC", "EQUIPO 1", "EQUIPO 2", "EQUIPO 3", "EQUIPO 4"];
+            const tbody = document.getElementById("standings-body");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            clubes.forEach(nombre => {
+                const tr = document.createElement("tr");
+                const color = (nombre === 'ANTI GORDAS FC') ? '#ff4d4d' : '#00d4ff';
+                tr.innerHTML = `
+                    <td onclick="verPerfilJugador('${nombre}')" style="cursor:pointer; color: ${color}; font-weight: bold;">${nombre}</td>
+                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        window.onload = cargarStandings;
+    </script>
+</body>
+</html>
